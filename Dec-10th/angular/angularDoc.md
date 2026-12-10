@@ -1,29 +1,38 @@
-1. What is Angular?
+# Angular
 
-Angular is a TypeScript-based web application framework developed and maintained by Google for building dynamic, scalable web applications—especially Single-Page Applications (SPAs). Rather than just a UI library, Angular provides a complete, opinionated structure out of the box (routing, forms, HTTP client, dependency injection, testing utilities, and CLI tooling).
+## What is Angular?
 
-![alt text](image-1.png)
+Angular is a TypeScript-based web application framework developed and maintained by Google. It is designed for building dynamic, scalable web applications, especially single-page applications (SPAs).
 
-2. Advantages of using Angular Framework
+Unlike a UI-only library, Angular provides an opinionated framework with built-in routing, forms, an HTTP client, dependency injection, testing utilities, and CLI tooling.
 
-Angular is widely used in medium-to-large and enterprise web applications because of how it structures code and workflows:
--> End-to-End Tooling & Conventions: Consistent project structure, Angular CLI      scaffolding, and built-in solutions for common needs reduce "library fatigue".
--> TypeScript Foundation: Strong typing catches errors early during development and improves IDE autocomplete and refactoring.
--> Maintainability & Scalability: Clear separation of concerns (components, templates, services, and dependency injection) makes large codebases easier to test and maintain over time.
--> Reactive & Modern Capabilities: Supports RxJS observables/streams, signals/modern reactivity, lazy loading, and standalone components alongside NgModules.
+![Overview of Angular architecture](image.png)
 
-3. What is Component Driven Architecture (CDA)?
+## Why use Angular?
 
-Component-Driven Architecture is a design approach where you build a user interface by breaking it down into independent, reusable, and self-contained components (such as a navbar, search bar, card, or data table) rather than monolithic pages.
--> Tree Structure: A parent component can embed child components, forming a hierarchical component tree from a root component down to leaf UI elements.
--> Encapsulation & Reusability: Each component typically pairs its view template (HTML), styling (CSS/SCSS), and behavior/state logic (TypeScript), passing data down (inputs) and emitting events up (outputs).
+Angular is commonly used for medium-to-large applications, including enterprise projects, because it provides:
 
-![alt text](image.png)
+- **End-to-end tooling and conventions:** Angular CLI scaffolding and built-in solutions give teams a consistent way to build and maintain applications.
+- **A TypeScript foundation:** Static typing helps catch errors early and supports editor autocomplete and refactoring.
+- **Maintainability and scalability:** Separating components, templates, and services makes code easier to understand, test, and maintain.
+- **Reactive and modern capabilities:** Angular supports RxJS observables, signals, lazy loading, and standalone components, as well as NgModules.
 
-4. What is Routing in Angular?
+## Component-Driven Architecture
 
-Routing is the mechanism that maps browser URLs to views/components so users can navigate between different screens in a Single-Page Application without triggering a full-page browser reload.
-Core Building Blocks:
--> Routes: Configuration rules mapping URL paths (including parameters, wildcards, and nested/child routes) to components.
--> Router Outlet (<router-outlet>): The placeholder in a template where the active route's component is dynamically rendered.
--> Navigation & Links:Declarative links (routerLink) or programmatic navigation via the Router service.
+Component-Driven Architecture (CDA) is an approach to building user interfaces from independent, reusable components. Examples include navigation bars, search bars, cards, and data tables.
+
+Components form a hierarchy: parent components can contain child components, creating a tree from the application root to individual UI elements. A component typically combines a template, styles, and TypeScript behavior.
+
+Components can pass data down through inputs and communicate events up through outputs.
+
+![Angular component, module, and data-binding relationships](image-1.png)
+
+## Routing
+
+Routing maps browser URLs to views or components. In a single-page application, this lets users navigate between screens without a full-page browser reload.
+
+### Core building blocks
+
+- **Routes:** Configuration rules that map URL paths—including parameters, wildcards, and nested paths—to components.
+- **Router outlet:** The `<router-outlet>` element marks where Angular renders the active route's component.
+- **Navigation and links:** Use `routerLink` for declarative navigation or the `Router` service for programmatic navigation.
