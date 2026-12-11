@@ -1,0 +1,17 @@
+
+<h1>Parent Component - Result Summary</h1>
+
+<p>Student name: {{ name }}</p>
+<p>Total: {{ total }}/300</p>
+<p>Percentage: {{ percentage.toFixed(2) }}%</p>
+
+<hr>
+
+<app-student
+  [Maths]="maths"
+  [Science]="science"
+  [English]="english"
+  (newMaths)="updateMaths($event)"
+  (newScience)="updateScience($event)"
+  (newEnglish)="updateEnglish($event)">
+</app-student>
