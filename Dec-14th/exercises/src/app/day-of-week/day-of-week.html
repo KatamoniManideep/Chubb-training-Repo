@@ -1,0 +1,22 @@
+<div>
+  @for (num of dayNumbers; track num) {
+    <button type="button" (click)="setDay(num)">{{ num }}</button>
+  }
+  <button type="button" (click)="setDay(0)">0 (Test Invalid)</button>
+</div>
+
+<p>
+  Selected Value ({{ day }}):
+  <strong>
+    @switch (day) {
+      @case (1) { Monday }
+      @case (2) { Tuesday }
+      @case (3) { Wednesday }
+      @case (4) { Thursday }
+      @case (5) { Friday }
+      @case (6) { Saturday }
+      @case (7) { Sunday }
+      @default { Invalid Day }
+    }
+  </strong>
+</p>

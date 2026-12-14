@@ -1,0 +1,20 @@
+<div style="margin-bottom:12px">
+    <button type="button" (click)="toggleVisibility()">
+        {{showCities ? 'Hide':'Show'}}
+    </button>
+    <button type="button" (click)="clearAll()">Clear All</button>
+</div>
+
+
+@if(showCities){
+    <ul>
+        @for(city of cities;track city;let i=$index){
+            <li>
+                {{i+1}}.{{city}}
+                <button type="button" (click)="deleteCity(i)">Delete</button>
+            </li>
+        }@empty{
+            <li>No cities available</li>
+        }
+    </ul>
+}
