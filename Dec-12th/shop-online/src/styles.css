@@ -1,0 +1,7 @@
+@import './app/shop-online/shop-online.css';
+*{box-sizing:border-box}
+html{min-width:320px;background:#fff}
+body{margin:0;background:#fff;color:#292b25;font-family:Arial,Helvetica,sans-serif}
+button,input,textarea{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #879982;outline-offset:3px}
+app-shop-online{display:block;color:#292b25;font-family:Arial,Helvetica,sans-serif}

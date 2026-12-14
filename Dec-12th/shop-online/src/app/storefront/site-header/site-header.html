@@ -1,0 +1,40 @@
+<div class="announcement">
+  <span>Thoughtful finds, delivered with care</span>
+  <span class="announcement-detail">Free shipping on orders over $75</span>
+</div>
+
+<header class="site-header">
+  <a class="brand" href="#" (click)="navigate.emit('home'); $event.preventDefault()" aria-label="Morrow home">
+    <span class="brand-mark">m</span>
+    <span>morrow<span class="brand-period">.</span></span>
+  </a>
+
+  <form class="search" (ngSubmit)="search.emit()">
+    <span class="search-icon" aria-hidden="true">⌕</span>
+    <input
+      type="search"
+      name="search"
+      [ngModel]="searchTerm"
+      (ngModelChange)="searchTermChange.emit($event)"
+      placeholder="Search for something lovely"
+      aria-label="Search products"
+    >
+    <button type="submit" aria-label="Search">Search</button>
+  </form>
+
+  <div class="header-actions">
+    <button class="icon-button account-button" type="button" aria-label="About us" (click)="navigate.emit('about')">♡</button>
+    <button class="cart-button" type="button" (click)="navigate.emit('cart')" aria-label="Open shopping bag">
+      <span class="bag-icon" aria-hidden="true">▱</span>
+      <span>Bag</span>
+      <span class="cart-count">{{ cartCount }}</span>
+    </button>
+  </div>
+</header>
+
+<nav class="main-nav" aria-label="Main navigation">
+  <button type="button" [class.active]="activePage === 'home'" (click)="navigate.emit('home')">Home</button>
+  <button type="button" [class.active]="activePage === 'products'" (click)="navigate.emit('products')">Products</button>
+  <button type="button" [class.active]="activePage === 'about'" (click)="navigate.emit('about')">About us</button>
+  <button type="button" [class.active]="activePage === 'contact'" (click)="navigate.emit('contact')">Contact</button>
+</nav>

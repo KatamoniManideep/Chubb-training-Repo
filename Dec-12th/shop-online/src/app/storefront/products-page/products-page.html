@@ -1,0 +1,27 @@
+<section class="page-section">
+  <div class="page-intro">
+    <p class="eyebrow">A GOOD PLACE TO BROWSE</p>
+    <h1>Find your new favorite.</h1>
+    <p>Little upgrades, everyday essentials, and things that just make you smile.</p>
+  </div>
+  <div class="filter-row">
+    <div class="filter-list" aria-label="Filter by category">
+      @for (category of categories; track category) {
+        <button type="button" [class.selected]="activeCategory === category" (click)="categoryChange.emit(category)">{{ category }}</button>
+      }
+    </div>
+    <span class="result-count">{{ products.length }} lovely finds</span>
+  </div>
+  <div class="product-grid">
+    @for (product of products; track product.id) {
+      <app-product-card [product]="product" (add)="addToCart.emit($event)" />
+    } @empty {
+      <div class="empty-state">
+        <span>⌕</span>
+        <h2>No finds just yet</h2>
+        <p>Try another search or category and see what turns up.</p>
+        <button class="secondary-button" type="button" (click)="clearFilters.emit()">Clear filters</button>
+      </div>
+    }
+  </div>
+</section>

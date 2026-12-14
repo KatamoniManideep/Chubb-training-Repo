@@ -1,0 +1,11 @@
+<article class="product-card">
+  <div class="product-art" [style.background]="product.artwork">
+    @if (product.badge) { <span class="product-badge">{{ product.badge }}</span> }
+    <span class="product-emoji" aria-hidden="true">{{ product.icon }}</span>
+    <button class="favorite-button" type="button" [attr.aria-label]="'Add ' + product.name + ' to favorites'">♡</button>
+  </div>
+  <p class="product-category">{{ product.category }}</p>
+  <h3>{{ product.name }}</h3>
+  <div class="product-meta"><span class="rating">★ {{ product.rating }}</span><span class="product-price">{{ formatPrice(product.price) }}</span></div>
+  <button class="add-button" type="button" (click)="add.emit(product)">Add to bag <span>+</span></button>
+</article>

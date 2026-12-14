@@ -1,0 +1,66 @@
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">A LITTLE MORE JOY, EVERY DAY</p>
+    <h1>Good things,<br>thoughtfully found.</h1>
+    <p class="hero-description">Everyday essentials and delightful little discoveries, picked just for you.</p>
+    <button class="primary-button" type="button" (click)="navigate.emit('products')">
+      Shop the collection <span aria-hidden="true">→</span>
+    </button>
+    <div class="hero-note"><span class="sparkle">✳</span> Curated with care. Made to be loved.</div>
+  </div>
+  <div class="hero-art" aria-label="A curated selection of home and lifestyle products">
+    <div class="hero-shape"></div>
+    <div class="hero-sun"></div>
+    <span class="hero-product hero-mug" aria-hidden="true">☕</span>
+    <span class="hero-product hero-flower" aria-hidden="true">🌼</span>
+    <span class="hero-product hero-bag" aria-hidden="true">👜</span>
+    <span class="hero-product hero-candle" aria-hidden="true">🕯️</span>
+    <span class="hero-label">little things,<br>big feeling</span>
+  </div>
+  <div class="hero-index"><span>01</span> <span class="index-line"></span> 03</div>
+</section>
+
+<section class="category-section">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">FIND YOUR SOMETHING</p>
+      <h2>Shop by category</h2>
+    </div>
+    <button class="text-link" type="button" (click)="navigate.emit('products')">Explore everything <span>→</span></button>
+  </div>
+  <div class="category-list">
+    <button class="category-tile category-fashion" type="button" (click)="selectCategory.emit('Fashion'); navigate.emit('products')">
+      <span class="category-emoji">👕</span><span>Fashion</span><span class="category-arrow">↗</span>
+    </button>
+    <button class="category-tile category-electronics" type="button" (click)="selectCategory.emit('Electronics'); navigate.emit('products')">
+      <span class="category-emoji">🎧</span><span>Tech & audio</span><span class="category-arrow">↗</span>
+    </button>
+    <button class="category-tile category-home" type="button" (click)="selectCategory.emit('Home'); navigate.emit('products')">
+      <span class="category-emoji">🪴</span><span>Home & living</span><span class="category-arrow">↗</span>
+    </button>
+    <button class="category-tile category-accessories" type="button" (click)="selectCategory.emit('Accessories'); navigate.emit('products')">
+      <span class="category-emoji">👜</span><span>Accessories</span><span class="category-arrow">↗</span>
+    </button>
+  </div>
+</section>
+
+<section class="products-section">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">THE GOOD STUFF</p>
+      <h2>Our current favorites</h2>
+    </div>
+    <button class="text-link" type="button" (click)="navigate.emit('products')">See all products <span>→</span></button>
+  </div>
+  <div class="product-grid">
+    @for (product of products.slice(0, 4); track product.id) {
+      <app-product-card [product]="product" (add)="addToCart.emit($event)" />
+    }
+  </div>
+</section>
+
+<section class="promise-banner">
+  <span class="promise-icon">✳</span>
+  <p>Good for your everyday. <strong>Thoughtful by nature.</strong></p>
+  <button class="text-link" type="button" (click)="navigate.emit('about')">Our story <span>→</span></button>
+</section>

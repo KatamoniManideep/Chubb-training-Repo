@@ -1,0 +1,47 @@
+<app-site-header
+  [activePage]="activePage"
+  [cartCount]="cart.length"
+  [searchTerm]="searchTerm"
+  (navigate)="navigate($event)"
+  (searchTermChange)="searchTerm = $event"
+  (search)="searchProducts()"
+/>
+
+<main>
+  @if (activePage === 'home') {
+    <app-home-page
+      [products]="products"
+      (navigate)="navigate($event)"
+      (selectCategory)="activeCategory = $event"
+      (addToCart)="addToCart($event)"
+    />
+  }
+  @if (activePage === 'products') {
+    <app-products-page
+      [products]="filteredProducts"
+      [categories]="categories"
+      [activeCategory]="activeCategory"
+      (categoryChange)="activeCategory = $event"
+      (addToCart)="addToCart($event)"
+      (clearFilters)="clearFilters()"
+    />
+  }
+  @if (activePage === 'about') {
+    <app-about-page (navigate)="navigate($event)" />
+  }
+  @if (activePage === 'contact') {
+    <app-contact-page />
+  }
+  @if (activePage === 'cart') {
+    <app-cart-page
+      [cart]="cart"
+      [cartTotal]="cartTotal"
+      [orderPlaced]="orderPlaced"
+      (navigate)="navigate($event)"
+      (remove)="removeFromCart($event)"
+      (placeOrder)="placeOrder()"
+    />
+  }
+</main>
+
+<app-site-footer (navigate)="navigate($event)" />

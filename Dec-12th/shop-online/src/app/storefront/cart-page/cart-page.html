@@ -1,0 +1,44 @@
+<section class="cart-page">
+  @if (orderPlaced) {
+    <div class="order-success">
+      <span class="success-mark">✓</span>
+      <p class="eyebrow">ALL WRAPPED UP</p>
+      <h1>Your order is placed!</h1>
+      <p>Thanks for shopping with Morrow. Your lovely finds are on their way.</p>
+      <button class="primary-button" type="button" (click)="navigate.emit('products')">Keep exploring <span aria-hidden="true">→</span></button>
+    </div>
+  } @else {
+    <div class="cart-heading">
+      <div><p class="eyebrow">YOUR GOOD FINDS</p><h1>Your bag<span class="bag-total-count"> ({{ cart.length }})</span></h1></div>
+      <button class="text-link" type="button" (click)="navigate.emit('products')">Continue shopping <span>→</span></button>
+    </div>
+    @if (cart.length > 0) {
+      <div class="cart-layout">
+        <div class="cart-items">
+          @for (product of cart; track $index; let index = $index) {
+            <article class="cart-item">
+              <div class="cart-item-art" [style.background]="product.artwork"><span>{{ product.icon }}</span></div>
+              <div class="cart-item-info"><p class="product-category">{{ product.category }}</p><h2>{{ product.name }}</h2><button class="remove-button" type="button" (click)="remove.emit(index)">Remove</button></div>
+              <strong class="cart-item-price">{{ formatPrice(product.price) }}</strong>
+            </article>
+          }
+        </div>
+        <aside class="order-summary">
+          <h2>Order summary</h2>
+          <div><span>Subtotal</span><span>{{ formatPrice(cartTotal) }}</span></div>
+          <div><span>Shipping</span><span>{{ cartTotal >= 75 ? 'Free' : '$6.00' }}</span></div>
+          <div class="summary-total"><strong>Total</strong><strong>{{ formatPrice(cartTotal + (cartTotal >= 75 ? 0 : 6)) }}</strong></div>
+          <button class="primary-button checkout-button" type="button" (click)="placeOrder.emit()">Place mock order <span aria-hidden="true">→</span></button>
+          <p class="mock-payment-note">Demo checkout only. No payment is collected.</p>
+        </aside>
+      </div>
+    } @else {
+      <div class="empty-cart">
+        <span class="empty-bag">▱</span>
+        <h2>Your bag is taking a little nap.</h2>
+        <p>Find something lovely to bring home.</p>
+        <button class="primary-button" type="button" (click)="navigate.emit('products')">Browse the collection <span aria-hidden="true">→</span></button>
+      </div>
+    }
+  }
+</section>
