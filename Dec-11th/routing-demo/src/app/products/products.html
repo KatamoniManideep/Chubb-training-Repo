@@ -1,0 +1,17 @@
+<h1>Products List</h1>
+
+<div class="products-container">
+  @for (product of products; track product.id) {
+    <div class="product-card">
+      <h3>{{ product.name }}</h3>
+
+      <p>Product ID: {{ product.id }}</p>
+      <p>Price: ₹{{ product.price }}</p>
+
+      <a [routerLink]="['/products', product.id, product.name]">
+        View Details
+      </a>
+    </div>
+    <hr>
+  }
+</div>
