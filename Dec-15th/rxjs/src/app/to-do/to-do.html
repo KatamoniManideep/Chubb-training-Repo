@@ -1,0 +1,31 @@
+<div class="container">
+
+  <h2>🛒 Shopping Cart</h2>
+
+  <div class="cart">
+    <p>Current Cart Count</p>
+    <h1>{{ notifications.value }}</h1>
+
+    <button (click)="Sub()">− Remove</button>
+    <button (click)="Add()">+ Add Product</button>
+  </div>
+
+  <div class="subscribers">
+
+    <div class="user">
+      <h3>Subscriber 1</h3>
+      <button (click)="subscriberUser1()">Subscribe</button>
+      <button (click)="unsubscribeUser1()">Unsubscribe</button>
+    </div>
+
+    <div class="user">
+      <h3>Subscriber 2</h3>
+      <button (click)="subscriberUser2()">Subscribe</button>
+      <button (click)="unsubscribeUser2()">Unsubscribe</button>
+    </div>
+
+  </div>
+
+  <button  (click)="ngOnDestroy()">Reset Demo</button>
+
+</div>
