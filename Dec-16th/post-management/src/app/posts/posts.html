@@ -1,0 +1,46 @@
+
+<h2>Posts Management</h2>
+
+<button (click)="loadPosts()">Load Posts</button>
+
+<button (click)="addPost()">Add Post</button>
+
+<p>{{ message() }}</p>
+
+<hr>
+
+<h3>Get Post By ID</h3>
+
+<input type="number" #postId placeholder="Enter Post ID">
+
+<button (click)="getPost(+postId.value)">
+  Get Post
+</button>
+
+<hr>
+
+<h3>All Posts</h3>
+
+@for (post of posts(); track post.id) {
+
+  <div>
+    <h3>{{ post.title }}</h3>
+
+    <p>{{ post.body }}</p>
+
+    <p>User ID: {{ post.userid }}</p>
+
+    <button (click)="updateUser(post)">
+      Update
+    </button>
+
+    <button (click)="deletePost(post.id)">
+      Delete
+    </button>
+
+    <hr>
+  </div>
+
+} @empty {
+  <p>No posts available.</p>
+}
