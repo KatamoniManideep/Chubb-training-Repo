@@ -1,0 +1,23 @@
+<h2>Login</h2>
+
+@if (auth.user(); as username) {
+  <p>Logged in as {{ username }}.</p>
+} @else {
+  <form (ngSubmit)="login()">
+    <p>
+      <label for="username">Username:</label>
+      <input id="username" name="username" [(ngModel)]="username" autocomplete="username" required />
+    </p>
+    <p>
+      <label for="password">Password:</label>
+      <input id="password" name="password" type="password" [(ngModel)]="password" autocomplete="current-password" required />
+    </p>
+    <button type="submit">Login</button>
+  </form>
+
+  @if (error) {
+    <p role="alert">{{ error }}</p>
+  }
+
+  <p>Demo username: emilys<br />Demo password: emilyspass</p>
+}
