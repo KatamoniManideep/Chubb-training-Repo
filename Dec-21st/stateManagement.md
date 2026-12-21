@@ -4,7 +4,7 @@
 
 NgRx is a state management library for Angular based on Redux and RxJS. It provides a centralized Store to manage application data and allows multiple components to access and share data efficiently.
 
-![NgRx Architecture](![alt text](image.png))
+![alt text](image-1.png)
 
 **Benefits:**
 - Centralized state management.
