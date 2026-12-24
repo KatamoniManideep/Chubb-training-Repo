@@ -1,6 +1,6 @@
-# .NET Core and ASP.NET Core -- Quick Notes {#net-core-and-aspnet-core--quick-notes}
+# .NET Core and ASP.NET Core 
 
-## 1. What is .NET Core? {#1-what-is-net-core}
+## 1. What is .NET Core?
 
 **.NET Core** is an open-source, cross-platform development framework
 from Microsoft. It is used to build applications that run on Windows,
@@ -22,7 +22,7 @@ applications using languages such as C#.
 
 ------------------------------------------------------------------------
 
-## 2. What is MVC in ASP.NET? {#2-what-is-mvc-in-aspnet}
+## 2. What is MVC in ASP.NET?
 
 **MVC (Model--View--Controller)** is a software design pattern used to
 organize an application into three parts. ASP.NET Core MVC uses this
@@ -63,7 +63,7 @@ flowchart TD
 
 ------------------------------------------------------------------------
 
-## 3. What is Web API in .NET Core? {#3-what-is-web-api-in-net-core}
+## 3. What is Web API in .NET Core? 
 
 A **Web API** is an HTTP-based interface that allows different
 applications to communicate and exchange data. ASP.NET Core Web API is
@@ -101,7 +101,7 @@ API commonly returns data (such as JSON) for clients to display.
 
 ------------------------------------------------------------------------
 
-## 4. What is Entity Framework? {#4-what-is-entity-framework}
+## 4. What is Entity Framework? 
 
 **Entity Framework (EF)** is an Object-Relational Mapper (ORM) for .NET.
 It allows developers to work with database data using .NET objects
@@ -145,7 +145,7 @@ be queried and saved.
 
 ------------------------------------------------------------------------
 
-## 5. What are the advantages of using EF Core? {#5-what-are-the-advantages-of-using-ef-core}
+## 5. What are the advantages of using EF Core? 
 
 **Entity Framework Core (EF Core)** is the modern, lightweight,
 cross-platform version of Entity Framework. It helps .NET applications
@@ -192,28 +192,3 @@ if (studentToDelete != null)
 }
 ```
 
-------------------------------------------------------------------------
-
-## Quick Revision
-
-  Topic                      Meaning
-  -------------------------- -------------------------------------------------------------------------------
-  **.NET**                   Platform for building and running applications.
-  **ASP.NET Core MVC**       Framework for building web applications using Model, View, and Controller.
-  **ASP.NET Core Web API**   Framework for building HTTP APIs that expose application data and operations.
-  **Entity Framework**       ORM that maps .NET objects to database data.
-  **EF Core**                Modern, cross-platform version of Entity Framework.
-
-## How they fit together
-
-A typical ASP.NET Core application can expose endpoints through a Web
-API, use application or business logic to process requests, and use EF
-Core to access a database.
-
-``` mermaid
-flowchart TD
-    A[Frontend / Client] --> B[ASP.NET Core Web API]
-    B --> C[Application Logic]
-    C --> D[EF Core]
-    D --> E[Database]
-```
